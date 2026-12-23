@@ -1,0 +1,30 @@
+name: APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - run: unzip -q LensHub.zip
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: 8.11.1
+
+      - run: gradle -p LensHub assembleDebug
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: LensHub-debug
+          path: LensHub/app/build/outputs/apk/debug/*.apk
